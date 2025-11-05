@@ -1,0 +1,9 @@
+fastapi
+pydantic
+python-multipart
+requests
+uvicorn
+gtts
+boto3
+prometheus-client
+prometheus-fastapi-instrumentator

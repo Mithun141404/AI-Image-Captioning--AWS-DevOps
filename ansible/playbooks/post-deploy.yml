@@ -1,0 +1,111 @@
+---
+# Post-deployment configuration playbook
+- name: Post-Deployment Configuration
+  hosts: localhost
+  connection: local
+  gather_facts: yes
+  
+  vars:
+    k8s_namespace: ai-captioning
+    aws_region: ap-south-1
+    eks_cluster_name: ai-captioning-eks
+  
+  tasks:
+    - name: Configure kubectl for EKS
+      shell: |
+        aws eks update-kubeconfig --region {{ aws_region }} --name {{ eks_cluster_name }}
+      changed_when: false
+    
+    - name: Verify namespace exists
+      k8s:
+        state: present
+        definition:
+          apiVersion: v1
+          kind: Namespace
+          metadata:
+            name: "{{ k8s_namespace }}"
+    
+    - name: Check pod status
+      shell: kubectl get pods -n {{ k8s_namespace }}
+      register: pod_status
+      changed_when: false
+    
+    - name: Display pod status
+      debug:
+        var: pod_status.stdout_lines
+    
+    - name: Wait for all deployments to be ready
+      shell: |
+        kubectl wait --for=condition=available --timeout=300s \
+          deployment/backend deployment/frontend deployment/ml-service \
+          -n {{ k8s_namespace }}
+      register: deployment_status
+      changed_when: false
+    
+    - name: Get service endpoints
+      shell: kubectl get svc -n {{ k8s_namespace }} -o wide
+      register: services
+      changed_when: false
+    
+    - name: Display service endpoints
+      debug:
+        var: services.stdout_lines
+    
+    - name: Configure Prometheus targets
+      template:
+        src: ../templates/prometheus-config.yml.j2
+        dest: /tmp/prometheus-config.yml
+      delegate_to: localhost
+    
+    - name: Update monitoring dashboards
+      shell: |
+        # Copy dashboard configurations to Grafana
+        echo "Updating Grafana dashboards..."
+      changed_when: false
+
+- name: Verify Jenkins Configuration
+  hosts: jenkins
+  become: yes
+  
+  tasks:
+    - name: Check Jenkins service status
+      systemd:
+        name: jenkins
+        state: started
+        enabled: yes
+    
+    - name: Verify Docker is running
+      systemd:
+        name: docker
+        state: started
+        enabled: yes
+    
+    - name: Check kubectl configuration
+      shell: kubectl version --client
+      register: kubectl_version
+      changed_when: false
+    
+    - name: Display kubectl version
+      debug:
+        var: kubectl_version.stdout_lines
+
+- name: Verify Monitoring Stack
+  hosts: monitoring
+  become: yes
+  
+  tasks:
+    - name: Check Prometheus container
+      docker_container_info:
+        name: prometheus
+      register: prometheus_info
+    
+    - name: Check Grafana container
+      docker_container_info:
+        name: grafana
+      register: grafana_info
+    
+    - name: Display monitoring stack status
+      debug:
+        msg:
+          - "Prometheus: {{ prometheus_info.container.State.Status }}"
+          - "Grafana: {{ grafana_info.container.State.Status }}"

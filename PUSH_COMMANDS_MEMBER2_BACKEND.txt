@@ -1,0 +1,23 @@
+## 👨‍💻 MEMBER 2: BACKEND DEVELOPER
+## Responsibilities: FastAPI Backend, REST APIs, AWS Services (S3, DynamoDB)
+
+# Step 1: Add GitHub remote
+git remote add origin https://github.com/Aashitha-varshini/AI-IMAGE-CAPTIONING.git
+
+# Step 2: Switch to backend branch
+git checkout backend-dev
+
+# Step 3: Push backend branch
+git push -u origin backend-dev
+
+# Step 4: Verify on GitHub
+# Go to: https://github.com/Aashitha-varshini/AI-IMAGE-CAPTIONING/branches
+
+## ✅ YOUR CONTRIBUTION:
+# - backend/ (Complete FastAPI Backend)
+# - backend/routers/ (auth, caption, quiz, audio, dashboard)
+# - backend/services/ (S3 uploader, DynamoDB client, Quiz generator, Audio generator)
+# - backend/models/ (User, Caption, Quiz, Audio)
+# - backend/Dockerfile
+# - Backend Kubernetes configs
+# - AWS S3 and DynamoDB integration

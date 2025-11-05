@@ -1,0 +1,86 @@
+# 🚀 COMMANDS FOR YOUR TEAM (AFTER YOU PUSH)
+
+## YOU (Mithun) - Push Everything First:
+```powershell
+git remote add origin https://github.com/Aashitha-varshini/AI-IMAGE-CAPTIONING.git
+git push -u origin master
+git push origin frontend-dev
+git push origin backend-dev
+git push origin ml-devops-dev
+```
+
+---
+
+## TEAM MEMBERS - Clone and Work:
+
+### **MEMBER 1: Frontend Developer**
+```powershell
+# On their system:
+git clone https://github.com/Aashitha-varshini/AI-IMAGE-CAPTIONING.git
+cd AI-IMAGE-CAPTIONING
+
+# Set their identity
+git config user.name "Frontend Developer Name"
+git config user.email "frontend@email.com"
+
+# Switch to frontend branch
+git checkout frontend-dev
+
+# Make changes, then:
+git add .
+git commit -m "Updated frontend components"
+git push origin frontend-dev
+```
+
+### **MEMBER 2: Backend Developer**
+```powershell
+# On their system:
+git clone https://github.com/Aashitha-varshini/AI-IMAGE-CAPTIONING.git
+cd AI-IMAGE-CAPTIONING
+
+# Set their identity
+git config user.name "Backend Developer Name"
+git config user.email "backend@email.com"
+
+# Switch to backend branch
+git checkout backend-dev
+
+# Make changes, then:
+git add .
+git commit -m "Updated backend services"
+git push origin backend-dev
+```
+
+### **MEMBER 3: ML & DevOps Engineer**
+```powershell
+# On their system:
+git clone https://github.com/Aashitha-varshini/AI-IMAGE-CAPTIONING.git
+cd AI-IMAGE-CAPTIONING
+
+# Set their identity
+git config user.name "ML DevOps Engineer Name"
+git config user.email "mldevops@email.com"
+
+# Switch to ml-devops branch
+git checkout ml-devops-dev
+
+# Make changes, then:
+git add .
+git commit -m "Updated ML service and infrastructure"
+git push origin ml-devops-dev
+```
+
+---
+
+## 📝 SIMPLE WORKFLOW:
+
+1. **YOU**: Push all 4 branches to GitHub (one-time)
+2. **TEAM**: Clone the repo on their systems
+3. **EACH MEMBER**: Checkout their branch and work
+4. **WHEN READY**: Each member commits and pushes updates
+
+This way:
+- ✅ Everyone has the complete code
+- ✅ Each member works on their branch
+- ✅ All commits show proper authorship
+- ✅ GitHub shows contributions from all team members

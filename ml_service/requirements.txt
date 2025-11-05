@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+pillow
+torch
+transformers
+python-multipart
+prometheus-client
+prometheus-fastapi-instrumentator

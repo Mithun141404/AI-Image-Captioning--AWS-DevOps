@@ -1,0 +1,26 @@
+---
+# Main playbook for complete infrastructure setup
+- name: Setup Jenkins Server
+  hosts: jenkins
+  become: yes
+  roles:
+    - common
+    - jenkins
+    - docker
+    - kubectl
+    - aws-cli
+
+- name: Setup Monitoring Server
+  hosts: monitoring
+  become: yes
+  roles:
+    - common
+    - docker
+    - prometheus
+    - grafana
+
+- name: Configure Kubernetes Cluster
+  hosts: localhost
+  connection: local
+  roles:
+    - k8s-config

@@ -1,0 +1,24 @@
+## 👨‍💻 MEMBER 1: FRONTEND DEVELOPER
+## Responsibilities: React Frontend, UI/UX Components
+
+# Step 1: Add GitHub remote
+git remote add origin https://github.com/Aashitha-varshini/AI-IMAGE-CAPTIONING.git
+
+# Step 2: Push master branch (COMPLETE PROJECT)
+git push -u origin master
+
+# Step 3: Switch to frontend branch
+git checkout frontend-dev
+
+# Step 4: Push frontend branch
+git push -u origin frontend-dev
+
+# Step 5: Verify on GitHub
+# Go to: https://github.com/Aashitha-varshini/AI-IMAGE-CAPTIONING/branches
+
+## ✅ YOUR CONTRIBUTION:
+# - frontend/ (Complete React App)
+# - frontend/src/components/ (ImageUpload, Quiz, CaptionDisplay, AudioPlayer, etc.)
+# - frontend/Dockerfile
+# - frontend/nginx.conf
+# - Frontend Kubernetes configs

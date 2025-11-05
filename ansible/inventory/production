@@ -1,0 +1,22 @@
+# Production Inventory
+[jenkins]
+jenkins-server ansible_host=JENKINS_PUBLIC_IP
+
+[monitoring]
+monitoring-server ansible_host=MONITORING_PUBLIC_IP
+
+[eks]
+# EKS nodes are managed by Kubernetes, no direct access needed
+
+[all:vars]
+ansible_user=ubuntu
+ansible_ssh_private_key_file=~/.ssh/ai-captioning-key.pem
+ansible_python_interpreter=/usr/bin/python3
+
+[jenkins:vars]
+jenkins_port=8080
+jenkins_admin_user=admin
+
+[monitoring:vars]
+grafana_port=3000
+prometheus_port=9090

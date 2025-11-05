@@ -1,0 +1,30 @@
+## 👨‍💻 MEMBER 3: ML & DEVOPS ENGINEER
+## Responsibilities: ML Service (BLIP Model), AWS Infrastructure (Terraform, EKS, ECR), CI/CD (Jenkins), Monitoring (Grafana, Prometheus)
+
+# Step 1: Add GitHub remote
+git remote add origin https://github.com/Aashitha-varshini/AI-IMAGE-CAPTIONING.git
+
+# Step 2: Switch to ML & DevOps branch
+git checkout ml-devops-dev
+
+# Step 3: Push ML & DevOps branch
+git push -u origin ml-devops-dev
+
+# Step 4: Verify on GitHub
+# Go to: https://github.com/Aashitha-varshini/AI-IMAGE-CAPTIONING/branches
+
+## ✅ YOUR CONTRIBUTION:
+# - ml_service/ (BLIP Model Service for Image Captioning)
+# - infra/terraform/ (Complete AWS Infrastructure - VPC, EKS, EC2, S3, DynamoDB, ECR)
+# - infra/k8s/ (All Kubernetes deployments - backend, frontend, ml-service)
+# - infra/ansible/ (Configuration management playbooks)
+# - Jenkinsfile (CI/CD Pipeline)
+# - docker-compose.yml (Local orchestration)
+# - monitoring/ (Prometheus configs)
+# - All deployment scripts (DEPLOY_TO_AWS_NOW.ps1, etc.)
+# - AWS EKS Cluster: ai-captioning-eks
+# - ECR Repositories with pushed images
+# - Jenkins Server: http://13.232.51.206:8080
+# - Grafana: http://3.111.168.50:3000
+# - Prometheus: http://3.111.168.50:9090
+# - LoadBalancer: http://ac498041b777d4e7cbf27a1e5e3a9880-951217809.ap-south-1.elb.amazonaws.com
